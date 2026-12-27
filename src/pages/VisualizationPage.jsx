@@ -531,34 +531,30 @@ const VisPage = () => {
     //     saved values from previous step's stepData
     const handleAddButton = () => {
         const newStepCount = currentStep + 1;
+        const newTotalSteps = totalSteps + 1;
+
         setCurrentStep((prev) => prev + 1);
-        if (newStepCount > Object.keys(stepData).length) {
-            setTotalSteps((prev) => prev + 1);
-            setLineNumber("");
-        };
+        setTotalSteps((prev) => prev + 1);
+        setLineNumber("");
 
         setStepData((prev) => {
-            const updatedStepData = {...prev, [currentStep]: {
-                'globals': globalsItems,
-                'stack': stackItems,
-                'heap': heapItems,
-                'frames': frameItems,
-                'objects': objectItems,
-                'line': lineNumber
-            }};
+            const updatedStepData = { ...prev };
 
-            const newStepData = updatedStepData[newStepCount];
-            if (newStepData) {
-                setGlobalsItems(newStepData.globals);
-                setStackItems(newStepData.stack);
-                setHeapItems(newStepData.heap);
-                setFrameItems(newStepData.frames);
-                setObjectItems(newStepData.objects);
-                setLineNumber(newStepData.line);
-                setCurrentStep(newStepCount);
+            for (let i = newStepCount; i < newTotalSteps; i++) {
+                updatedStepData[i + 1] = prev[i];
             }
+
+            updatedStepData[newStepCount] = {
+                globals: globalsItems,
+                stack: stackItems,
+                heap: heapItems,
+                frames: frameItems,
+                objects: objectItems,
+                line: lineNumber,
+            };
+
             return updatedStepData;
-        })
+        });
     };
 
     // handleClearAll() : function to clear all data and reset diagram
