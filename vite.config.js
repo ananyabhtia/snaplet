@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
-  base: "/snaplet/",
+  base: "/cs381-sdpp-20262701-project-group-34/",
   build: {
     sourcemap: true,
     }
